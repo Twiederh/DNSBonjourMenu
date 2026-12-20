@@ -27,6 +27,7 @@ echo "Baue $APP (arm64 + x86_64, ab macOS $MIN_OS)..."
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 cp Info.plist "$APP/Contents/Info.plist"
+mkdir -p "$APP/Contents/Resources" && cp AppIcon.icns "$APP/Contents/Resources/"
 for arch in arm64 x86_64; do
   swiftc -parse-as-library -O -target "${arch}-apple-macos${MIN_OS}" \
     -framework SwiftUI -framework AppKit DNSBonjourMenuApp.swift -o "$WORK/$arch"
